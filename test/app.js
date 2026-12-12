@@ -14,6 +14,7 @@ describe('browser application', () => {
       container: window.document.querySelector('.log'),
       filterInput: window.document.querySelector('#filter'),
       pauseBtn: window.document.querySelector('#pauseBtn'),
+      themeBtn: window.document.querySelector('#themeBtn'),
       topbar: window.document.querySelector('.topbar'),
       body: window.document.querySelector('body'),
     });
@@ -46,7 +47,7 @@ describe('browser application', () => {
     const html =
       '<title></title><body><div class="topbar"></div>' +
       '<div class="log"></div><button type="button" id="pauseBtn"></button>' +
-      '<input type="test" id="filter"/></body>';
+      '<button type="button" id="themeBtn"></button><input type="test" id="filter"/></body>';
     const ansiup = fs.readFileSync('./web/assets/ansi_up.js', 'utf-8');
     const src = fs.readFileSync('./web/assets/app.js', 'utf-8');
 
