@@ -89,6 +89,12 @@
     "log",
     "devops"
   ],
+  "engines": {
+    "node": ">=26"
+  },
   "main": "index",
-  "preferGlobal": true
+  "preferGlobal": true,
+  "volta": {
+    "node": "26.14.0"
+  }
 }
