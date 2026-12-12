@@ -31,13 +31,9 @@ The `package.json` contains the following engine and Volta configuration:
 
 ### `.node-version`
 
-A project-local file that tells Volta which Node.js version to use:
+A project-local file that contains the Node.js version. This file is created by `volta pin` but **is not** Volta's primary version selection mechanism.
 
-```
-26.14.0
-```
-
-This file is automatically created and maintained by Volta. It should **not** be committed globally - it's scoped to this repository only.
+Volta's primary version pin is the `volta.node` entry in `package.json` (set to `26.14.0` for this project). The `.node-version` file is a side-effect of pinning and serves as a convention for other version managers or tools that read `.node-version` files. It should **not** be committed globally - it's scoped to this repository only.
 
 ### `volta pin node@26.14.0`
 
