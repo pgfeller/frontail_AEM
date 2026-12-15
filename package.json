@@ -23,7 +23,7 @@
     "serve-static": "^2.2.1",
     "socket.io": "^4.8.4",
     "universal-analytics": "^0.5.4",
-    "untildify": "^6.0.0",
+    "untildify": "^5.0.0",
     "uuid": "^14.0.3"
   },
   "devDependencies": {
