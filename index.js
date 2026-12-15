@@ -1,12 +1,12 @@
 'use strict';
 
-const cookie = require('cookie');
+const cookie = require('cookie');const parseCookie = cookie.parseCookie;
 const cookieParser = require('cookie-parser');
 const crypto = require('crypto');
 const path = require('path');
 const { Server } = require('socket.io');
 const fs = require('fs');
-const untildify = require('untildify');
+const untildify = require('untildify').default;
 const tail = require('./lib/tail');
 const connectBuilder = require('./lib/connect_builder');
 const program = require('./lib/options_parser');
@@ -83,7 +83,7 @@ if (program.daemonize) {
     io.use((socket, next) => {
       const handshakeData = socket.request;
       if (handshakeData.headers.cookie) {
-        const cookies = cookie.parse(handshakeData.headers.cookie);
+        const cookies = parseCookie(handshakeData.headers.cookie);
         const sessionIdEncoded = cookies['connect.sid'];
         if (!sessionIdEncoded) {
           return next(new Error('Session cookie not provided'), false);
