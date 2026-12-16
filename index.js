@@ -1,15 +1,16 @@
 'use strict';
 
-const cookie = require('cookie');const parseCookie = cookie.parseCookie;
+// The legacy ESLint resolver does not understand package exports.
+const { parseCookie } = require('cookie'); // eslint-disable-line import/no-unresolved
 const cookieParser = require('cookie-parser');
 const crypto = require('crypto');
 const path = require('path');
 const { Server } = require('socket.io');
 const fs = require('fs');
-const untildify = require('untildify');
+const untildify = require('untildify').default;
 const tail = require('./lib/tail');
 const connectBuilder = require('./lib/connect_builder');
-const program = require('./lib/options_parser');
+const optionsParser = require('./lib/options_parser');
 const serverBuilder = require('./lib/server_builder');
 const daemonize = require('./lib/daemonize');
 const usageStats = require('./lib/stats');
@@ -17,7 +18,8 @@ const usageStats = require('./lib/stats');
 /**
  * Parse args
  */
-program.parse(process.argv);
+optionsParser.parse(process.argv);
+const program = { ...optionsParser.opts(), args: optionsParser.args };
 if (program.args.length === 0) {
   console.error('Arguments needed, use --help');
   process.exit();
