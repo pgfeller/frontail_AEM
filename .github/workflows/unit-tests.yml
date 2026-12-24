@@ -1,0 +1,35 @@
+name: Unit tests
+
+# Runs the unit test suite on every pull request targeting master.
+# A failing run fails this check, and — once "Unit tests" is marked as a
+# required status check for master (see README, "Continuous Integration") —
+# GitHub blocks merging the PR until the tests pass.
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unit-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test

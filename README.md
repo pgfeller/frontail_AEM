@@ -71,6 +71,56 @@ sudo systemctl start frontail.service
 ```
 If everything is done correctly, then by going to http://<server_addres>:9001 in the browser we will see the treasured logs.
 
+## Continuous Integration
+
+Every pull request targeting `master` runs the unit test suite via the
+[Unit tests](.github/workflows/unit-tests.yml) GitHub Actions workflow
+(`npm ci` followed by `npm test`, using the Node.js version pinned in
+`.node-version`). If any test fails, the workflow fails and the PR cannot be
+merged — provided the check is marked as required (one-time setup, below).
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#2d3748', 'primaryColorSecondary': '#4a5568', 'edgeLabelBackground': '#e2e8f0' }}}%>
+
+graph TD
+    A[Pull request targeting master] -->|pull_request event| B[Unit tests workflow]
+    B --> C[npm ci]
+    C --> D[npm test]
+    D -->|all tests pass| E[Required check: success]
+    D -->|any test fails| F[Required check: failure]
+    E --> G[Merge allowed]
+    F --> H[Merge blocked until tests pass]
+
+    classDef ui fill:#e2e8f0,stroke:#4a5568,stroke-width:2px;
+    classDef api fill:#48bb78,color:#ffffff,stroke:#48bb78,stroke-width:2px;
+    classDef service fill:#f6e05e,color:#2d3748,stroke:#f6e05e,stroke-width:2px;
+    classDef browser fill:#ed8936,color:#ffffff,stroke:#ed8936,stroke-width:2px;
+
+    class A ui
+    class B api
+    class C service
+    class D service
+    class E api
+    class F browser
+    class G api
+    class H browser
+```
+
+### One-time setup: make the check required
+
+A workflow alone cannot block merges — GitHub only enforces checks that are
+required by branch protection. Do this once (repository admin):
+
+1. Open **Settings → Branches → Branch protection rules** (or
+   **Settings → Rules → Rulesets** for a ruleset).
+2. Add/edit a rule for `master` and enable **Require a pull request before
+   merging**.
+3. Enable **Require status checks to pass before merging** and select the
+   **Unit tests** check.
+4. Save. From then on, PRs with failing unit tests cannot be merged into
+   `master`, including by administrators unless "allow administrators to
+   bypass" is also enabled.
+
 ## About
 
 It started as a personal modification on the Frontail installation in my openHABian, the full story is in the first post of this thread:
