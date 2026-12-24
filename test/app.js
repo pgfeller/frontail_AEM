@@ -83,7 +83,7 @@ describe('browser application', () => {
     const line = window.document.querySelector('.line');
     clickOnElement(line);
 
-    line.className.should.be.equal('line-selected');
+    line.className.should.be.equal('line line-selected');
   });
 
   it('should deselect line when selected line clicked', () => {
@@ -151,6 +151,18 @@ describe('browser application', () => {
     line.parentNode.innerHTML.should.equal(
       '<div class="line" style="background: black"><p class="inner-line">line1</p></div>'
     );
+  });
+
+  it('should add line classes from highlight config without removing line class', () => {
+    io.emit('options:highlightConfig', {
+      lines: {
+        line: 'skippedCountLine',
+      },
+    });
+    io.emit('line', 'line1');
+
+    const line = window.document.querySelector('.line');
+    line.className.should.be.equal('line skippedCountLine');
   });
 
   it('should escape HTML', () => {

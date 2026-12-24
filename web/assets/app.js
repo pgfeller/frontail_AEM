@@ -227,13 +227,22 @@ window.App = (function app(window, document) {
    * @private
    */
   var _highlightLine = function(line, container) {
+    var highlight;
     if (_highlightConfig && _highlightConfig.lines) {
       Object.keys(_highlightConfig.lines).forEach((lineCheck) => {
         if (line.indexOf(lineCheck) !== -1) {
-// ----------- REPLACED THIS LINE: ---------------
-         // container.setAttribute('style', _highlightConfig.lines[lineCheck]);
-// ----------- WITH THIS LINE: -------------------
-         container.setAttribute('class', _highlightConfig.lines[lineCheck]);
+                   highlight = _highlightConfig.lines[lineCheck];
+                   if (highlight.indexOf(':') !== -1) {
+                     // CSS declaration (e.g. default/npmlog/python presets)
+                     container.setAttribute('style', highlight);
+                   } else {
+                     // Class name(s) (e.g. openhab preset); keep the base 'line' class
+                     highlight.split(/\s+/).forEach((className) => {
+                       if (className) {
+                         container.classList.add(className);
+                       }
+                     });
+                   }
         }
       });
     }
@@ -357,10 +366,7 @@ window.App = (function app(window, document) {
         .on('line', function(line) {
           if (_isPaused) {
             _skipCounter += 1;
-// ----------- REPLACED THIS LINE: -----------------
-            // self.log('==> SKIPPED: ' + _skipCounter + ' <==', (_skipCounter > 1));
-// ----------- WITH THIS LINE: ---------------------
-            self.log('SKIPPED: ' + _skipCounter, (_skipCounter > 1));
+            self.log('==> SKIPPED: ' + _skipCounter + ' <==', (_skipCounter > 1));
           } else {
             self.log(line);
           }
@@ -387,14 +393,9 @@ window.App = (function app(window, document) {
       div.className = 'line';
       div = _highlightLine(data, div);
       div.addEventListener('click', function click() {
-// ----------- REPLACED THESE LINES: --------------------
-        // if (this.className.indexOf('selected') === -1) {
-        //   this.className = 'line-selected';
-        // } else {
-        //   this.className = 'line';
-        // }
-// ----------- WITH THIS LINE: --------------------------
-        this.classList.toggle("line-selected");
+                // Toggle only the selected marker; styles keyed on
+                // `.line.line-selected` need the base 'line' class kept.
+                this.classList.toggle('line-selected');
       });
 
       div.appendChild(p);
